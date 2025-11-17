@@ -1,0 +1,375 @@
+import React, { useState } from 'react';
+import { FileText, ChevronDown, ChevronUp, Building2, Target, Calendar, DollarSign, TrendingUp, BookOpen } from 'lucide-react';
+
+export default function ProformaProfesional() {
+  const [seccionAbierta, setSeccionAbierta] = useState('resumen');
+
+  const toggleSeccion = (seccion) => {
+    setSeccionAbierta(seccionAbierta === seccion ? null : seccion);
+  };
+
+  const Seccion = ({ id, titulo, icono: Icono, children }) => {
+    const abierta = seccionAbierta === id;
+    return (
+      <div className="mb-4 border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm">
+        <button
+          onClick={() => toggleSeccion(id)}
+          className="w-full px-6 py-4 flex items-center justify-between bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 transition-colors"
+        >
+          <div className="flex items-center gap-3">
+            <Icono className="w-5 h-5 text-blue-600" />
+            <h2 className="text-lg font-semibold text-gray-800">{titulo}</h2>
+          </div>
+          {abierta ? <ChevronUp className="w-5 h-5 text-gray-600" /> : <ChevronDown className="w-5 h-5 text-gray-600" />}
+        </button>
+        {abierta && (
+          <div className="px-6 py-5 bg-white">
+            {children}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 p-4 md:p-8">
+      <div className="max-w-5xl mx-auto">
+        {/* Encabezado */}
+        <div className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-8 rounded-t-2xl shadow-xl">
+          <div className="flex items-center gap-3 mb-4">
+            <FileText className="w-10 h-10" />
+            <div>
+              <h1 className="text-3xl font-bold">PROPUESTA DE CONSULTORÍA ESTRATÉGICA</h1>
+              <p className="text-blue-200 text-sm mt-1">Servicios Profesionales de Transformación Digital</p>
+            </div>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-6 mt-6 pt-6 border-t border-blue-700">
+            <div>
+              <p className="text-blue-200 text-sm mb-1">Cliente</p>
+              <p className="font-semibold text-lg">TOPITOP S.A.</p>
+              <p className="text-blue-200 text-sm mt-2">Proyecto</p>
+              <p className="font-medium">Ecosistema Digital Integrado 4.0</p>
+            </div>
+            <div>
+              <p className="text-blue-200 text-sm mb-1">Consultor Senior</p>
+              <p className="font-semibold text-lg">Manuel Rodrigo De la Barra Chávez</p>
+              <p className="text-blue-200 text-sm mt-2">Fecha de emisión</p>
+              <p className="font-medium">17 de noviembre de 2025</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Contenido */}
+        <div className="bg-white rounded-b-2xl shadow-xl p-6 md:p-8">
+          
+          {/* Resumen Ejecutivo */}
+          <Seccion id="resumen" titulo="RESUMEN EJECUTIVO" icono={Target}>
+            <div className="space-y-4">
+              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
+                <h3 className="font-semibold text-gray-800 mb-2">Contexto Estratégico</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  TOPITOP S.A. enfrenta desafíos significativos en su proceso de Desarrollo de Producto (DDP): 
+                  tiempos de ciclo extendidos, elevados costos operativos y dependencia crítica de prototipos 
+                  físicos y desplazamientos internacionales. Esta situación compromete la competitividad y 
+                  limita el potencial de crecimiento en mercados globales.
+                </p>
+              </div>
+              
+              <div className="bg-green-50 border-l-4 border-green-600 p-4 rounded">
+                <h3 className="font-semibold text-gray-800 mb-2">Solución Propuesta</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Implementación de un <strong>Ecosistema Digital Integrado 4.0</strong> que integra gemelos 
+                  digitales, showroom virtual B2B, módulos XR (AR/VR) para retail y e-commerce, sistema de 
+                  trazabilidad inteligente y digitalización integral de procesos productivos.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-4 mt-6">
+                <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-4 rounded-lg text-center">
+                  <p className="text-3xl font-bold text-blue-700">40%</p>
+                  <p className="text-sm text-gray-700 mt-1">Reducción de lead time</p>
+                </div>
+                <div className="bg-gradient-to-br from-green-100 to-green-50 p-4 rounded-lg text-center">
+                  <p className="text-3xl font-bold text-green-700">60%</p>
+                  <p className="text-sm text-gray-700 mt-1">Ahorro en costos operativos</p>
+                </div>
+                <div className="bg-gradient-to-br from-purple-100 to-purple-50 p-4 rounded-lg text-center">
+                  <p className="text-3xl font-bold text-purple-700">100%</p>
+                  <p className="text-sm text-gray-700 mt-1">Eliminación de muestras físicas</p>
+                </div>
+              </div>
+            </div>
+          </Seccion>
+
+          {/* Objetivo */}
+          <Seccion id="objetivo" titulo="OBJETIVO DEL SERVICIO" icono={Target}>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              Desarrollar una propuesta técnica integral y un modelo económico-financiero detallado que permita 
+              a TOPITOP S.A. evaluar, aprobar e implementar un proceso de transformación digital estratégica en 
+              su área de Desarrollo de Producto (DDP).
+            </p>
+            <div className="bg-gray-50 p-4 rounded-lg">
+              <h4 className="font-semibold text-gray-800 mb-3">Componentes Tecnológicos</h4>
+              <ul className="space-y-2">
+                {['Tecnologías Industria 4.0', 'Extended Reality (XR)', 'Ecosistemas de Metaverso B2B', 'Gemelos Digitales', 'Trazabilidad Inteligente QR/NFC'].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="w-2 h-2 bg-blue-600 rounded-full mt-2"></span>
+                    <span className="text-gray-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="text-gray-600 text-sm mt-4 italic">
+              Este servicio proporcionará a la Gerencia un documento estratégico ejecutable, alineado con los 
+              objetivos corporativos de eficiencia operativa, reducción de costos y adopción tecnológica de vanguardia.
+            </p>
+          </Seccion>
+
+          {/* Alcance */}
+          <Seccion id="alcance" titulo="ALCANCE DEL TRABAJO" icono={Building2}>
+            <div className="space-y-6">
+              <div className="border-l-4 border-indigo-500 pl-4">
+                <h3 className="font-bold text-gray-800 mb-2">1. Diagnóstico y Evaluación del Estado Actual</h3>
+                <ul className="space-y-1 text-gray-700">
+                  <li>• Análisis exhaustivo de procesos del DDP</li>
+                  <li>• Identificación de cuellos de botella operativos y tecnológicos</li>
+                  <li>• Evaluación de brechas frente a estándares Industria 4.0</li>
+                  <li>• Benchmarking sectorial y mejores prácticas</li>
+                </ul>
+              </div>
+
+              <div className="border-l-4 border-blue-500 pl-4">
+                <h3 className="font-bold text-gray-800 mb-2">2. Arquitectura del Ecosistema Digital 4.0</h3>
+                <ul className="space-y-1 text-gray-700">
+                  <li>• Diseño conceptual del modelo de Gemelo Digital</li>
+                  <li>• Arquitectura del Showroom Virtual / Metaverso B2B</li>
+                  <li>• Especificaciones de integración XR (AR/VR) para Retail y E-commerce</li>
+                  <li>• Diseño del Sistema de Trazabilidad QR/NFC</li>
+                  <li>• Plan de integración con sistemas legados (ERP/PLM)</li>
+                  <li>• Pipeline de producción de activos digitales 3D</li>
+                </ul>
+              </div>
+
+              <div className="border-l-4 border-green-500 pl-4">
+                <h3 className="font-bold text-gray-800 mb-2">3. Plan de Implementación y Roadmap Estratégico</h3>
+                <ul className="space-y-1 text-gray-700">
+                  <li>• Definición de fases y entregables por etapa</li>
+                  <li>• Cronograma ejecutivo con hitos críticos</li>
+                  <li>• Matriz de requerimientos técnicos y operativos</li>
+                  <li>• Análisis de riesgos, dependencias y estrategias de mitigación</li>
+                  <li>• Plan de gestión del cambio organizacional</li>
+                </ul>
+              </div>
+
+              <div className="border-l-4 border-purple-500 pl-4">
+                <h3 className="font-bold text-gray-800 mb-2">4. Modelo Económico-Financiero</h3>
+                <ul className="space-y-1 text-gray-700">
+                  <li>• Estimación detallada de inversiones (CAPEX/OPEX)</li>
+                  <li>• Análisis de costos: licencias, infraestructura, desarrollo y mantenimiento</li>
+                  <li>• Proyección de ahorros operativos y beneficios tangibles</li>
+                  <li>• Cálculo de ROI y período de recuperación de inversión</li>
+                  <li>• Análisis de sensibilidad y escenarios (optimista/conservador)</li>
+                </ul>
+              </div>
+
+              <div className="border-l-4 border-orange-500 pl-4">
+                <h3 className="font-bold text-gray-800 mb-2">5. Entregables Formales</h3>
+                <div className="grid md:grid-cols-2 gap-3 mt-2">
+                  <div className="bg-gray-50 p-3 rounded">
+                    <p className="font-semibold text-gray-800 text-sm">Documentación Ejecutiva</p>
+                    <p className="text-xs text-gray-600 mt-1">Resumen estratégico para alta dirección (15-20 págs.)</p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded">
+                    <p className="font-semibold text-gray-800 text-sm">Documento Técnico Detallado</p>
+                    <p className="text-xs text-gray-600 mt-1">Especificaciones completas y arquitectura (40-60 págs.)</p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded">
+                    <p className="font-semibold text-gray-800 text-sm">Mockups Conceptuales</p>
+                    <p className="text-xs text-gray-600 mt-1">Wireframes y visualizaciones del ecosistema</p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded">
+                    <p className="font-semibold text-gray-800 text-sm">Presentación Ejecutiva</p>
+                    <p className="text-xs text-gray-600 mt-1">Deck profesional para Directorio (20-25 slides)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Seccion>
+
+          {/* Cronograma */}
+          <Seccion id="cronograma" titulo="CRONOGRAMA Y METODOLOGÍA" icono={Calendar}>
+            <div className="space-y-4">
+              <div className="bg-blue-50 p-4 rounded-lg">
+                <p className="text-gray-700 mb-3">
+                  <strong>Duración estimada:</strong> 10 a 15 días hábiles
+                </p>
+                <p className="text-sm text-gray-600">
+                  El cronograma incluye sesiones de levantamiento de información, talleres de validación con 
+                  stakeholders clave y puntos de control para asegurar la alineación estratégica del proyecto.
+                </p>
+              </div>
+              
+              <div className="grid md:grid-cols-3 gap-4">
+                <div className="border border-gray-200 p-4 rounded-lg">
+                  <p className="font-semibold text-blue-700 mb-2">Fase 1: Diagnóstico</p>
+                  <p className="text-sm text-gray-600">3-4 días hábiles</p>
+                </div>
+                <div className="border border-gray-200 p-4 rounded-lg">
+                  <p className="font-semibold text-blue-700 mb-2">Fase 2: Diseño</p>
+                  <p className="text-sm text-gray-600">4-6 días hábiles</p>
+                </div>
+                <div className="border border-gray-200 p-4 rounded-lg">
+                  <p className="font-semibold text-blue-700 mb-2">Fase 3: Documentación</p>
+                  <p className="text-sm text-gray-600">3-5 días hábiles</p>
+                </div>
+              </div>
+            </div>
+          </Seccion>
+
+          {/* Inversión */}
+          <Seccion id="inversion" titulo="INVERSIÓN PROFESIONAL" icono={DollarSign}>
+            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border-2 border-blue-200 mb-6">
+              <div className="text-center">
+                <p className="text-gray-600 text-sm mb-2">Inversión Total del Servicio</p>
+                <p className="text-5xl font-bold text-blue-700">Por Definir</p>
+                <p className="text-gray-600 text-sm mt-2">(Sujeto a alcance final acordado)</p>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <h4 className="font-semibold text-gray-800 mb-3">La inversión incluye:</h4>
+                <div className="grid md:grid-cols-2 gap-3">
+                  {[
+                    'Todas las fases del alcance definido',
+                    'Sesiones de levantamiento y validación',
+                    'Reuniones virtuales de seguimiento',
+                    'Dos rondas de ajustes y correcciones',
+                    'Documentación ejecutiva y técnica',
+                    'Presentación profesional en formato digital'
+                  ].map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-2 bg-gray-50 p-3 rounded">
+                      <span className="text-green-600 font-bold">✓</span>
+                      <span className="text-gray-700 text-sm">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                <h4 className="font-semibold text-gray-800 mb-2">Condiciones de Pago</h4>
+                <div className="space-y-2 text-gray-700">
+                  <p>• <strong>50%</strong> al inicio del servicio</p>
+                  <p>• <strong>50%</strong> contra entrega y aprobación del documento final</p>
+                </div>
+              </div>
+
+              <div className="bg-blue-50 p-4 rounded-lg">
+                <p className="text-sm text-gray-600">
+                  <strong>Nota:</strong> Costos de implementación del ecosistema digital no están incluidos en 
+                  esta consultoría. Serán detallados en el modelo económico del proyecto.
+                </p>
+              </div>
+            </div>
+          </Seccion>
+
+          {/* Valor Estratégico */}
+          <Seccion id="valor" titulo="VALOR ESTRATÉGICO PARA LA ORGANIZACIÓN" icono={TrendingUp}>
+            <div className="space-y-4">
+              <p className="text-gray-700 leading-relaxed">
+                Esta consultoría representa una inversión estratégica que permitirá a TOPITOP S.A. tomar 
+                decisiones informadas sobre su transformación digital con visibilidad completa de costos, 
+                beneficios y riesgos.
+              </p>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-lg">
+                  <h4 className="font-semibold text-blue-900 mb-3">Beneficios Inmediatos</h4>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li>• Hoja de ruta clara y ejecutable</li>
+                    <li>• Visibilidad completa de inversión requerida</li>
+                    <li>• Mitigación de riesgos de implementación</li>
+                    <li>• Alineación estratégica con objetivos corporativos</li>
+                  </ul>
+                </div>
+
+                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-5 rounded-lg">
+                  <h4 className="font-semibold text-green-900 mb-3">Impacto a Mediano Plazo</h4>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li>• Reducción estructural de costos operativos</li>
+                    <li>• Aceleración del time-to-market</li>
+                    <li>• Ventaja competitiva sostenible</li>
+                    <li>• Posicionamiento en mercados globales</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="bg-purple-50 border-l-4 border-purple-600 p-4 rounded">
+                <p className="text-gray-700 leading-relaxed">
+                  <strong>Diferenciador clave:</strong> Esta consultoría no solo entrega un documento, sino un 
+                  blueprint estratégico completo que reduce significativamente la incertidumbre y acelera la 
+                  toma de decisiones ejecutivas.
+                </p>
+              </div>
+            </div>
+          </Seccion>
+
+          {/* Glosario */}
+          <Seccion id="glosario" titulo="GLOSARIO TÉCNICO" icono={BookOpen}>
+            <div className="grid md:grid-cols-2 gap-4">
+              {[
+                { term: 'Gemelo Digital', def: 'Réplica virtual precisa de un producto físico que permite simulación y análisis sin prototipos.' },
+                { term: 'XR (Extended Reality)', def: 'Tecnologías inmersivas que incluyen Realidad Aumentada (AR), Virtual (VR) y Mixta (MR).' },
+                { term: 'Industria 4.0', def: 'Cuarta revolución industrial basada en digitalización, automatización e interconexión.' },
+                { term: 'ROI', def: 'Retorno sobre la Inversión. Mide la rentabilidad de un proyecto.' },
+                { term: 'CAPEX/OPEX', def: 'Gastos de capital (inversión inicial) y gastos operativos (recurrentes).' },
+                { term: 'WebXR', def: 'Estándar web para experiencias AR/VR accesibles desde navegadores.' },
+                { term: 'Pipeline 3D', def: 'Flujo de trabajo para crear, optimizar y entregar activos digitales tridimensionales.' },
+                { term: 'Trazabilidad', def: 'Sistema de seguimiento completo del ciclo de vida y movimiento de productos.' }
+              ].map((item, idx) => (
+                <div key={idx} className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                  <p className="font-semibold text-blue-900 text-sm mb-1">{item.term}</p>
+                  <p className="text-xs text-gray-600">{item.def}</p>
+                </div>
+              ))}
+            </div>
+          </Seccion>
+
+          {/* Footer */}
+          <div className="mt-8 pt-6 border-t border-gray-200">
+            <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded mb-6">
+              <p className="font-semibold text-red-900 mb-1">Validez de la Propuesta</p>
+              <p className="text-sm text-gray-700">
+                Esta proforma es válida por <strong>15 días calendario</strong> desde la fecha de emisión 
+                (hasta el 02 de diciembre de 2025).
+              </p>
+            </div>
+
+            <div className="bg-gradient-to-r from-gray-50 to-blue-50 p-6 rounded-xl">
+              <p className="font-semibold text-gray-800 mb-3">Datos de Contacto del Consultor</p>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <p className="text-sm text-gray-600">Nombre</p>
+                  <p className="font-medium text-gray-800">Manuel Rodrigo De la Barra Chávez</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600">Teléfono</p>
+                  <p className="font-medium text-gray-800">+51 954 718 410</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600">Email Principal</p>
+                  <p className="font-medium text-gray-800">manuel.ueps@gmail.com</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600">Email Alternativo</p>
+                  <p className="font-medium text-gray-800">manolo.delabarra@gmail.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
